@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<USchema:USchema xmi:version="2.0"
+    xmlns:xmi="http://www.omg.org/XMI"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:USchema="http://www.modelum.es/USchema"
+    name="RedSocial">
+
+  <!-- 0: Usuario -->
+  <entities name="Usuario" root="true">
+    <variations variationId="1" count="2500">
+      <features xsi:type="USchema:Attribute" name="usuarioId" key="//@entities.0/@variations.0/@features.3">
+        <type xsi:type="USchema:PrimitiveType" name="String"/>
+      </features>
+      <features xsi:type="USchema:Attribute" name="alias">
+        <type xsi:type="USchema:PrimitiveType" name="String"/>
+      </features>
+      <features xsi:type="USchema:Attribute" name="intereses" optional="true">
+        <type xsi:type="USchema:PSet">
+          <elementType xsi:type="USchema:PrimitiveType" name="String"/>
+        </type>
+      </features>
+      <features xsi:type="USchema:Key" name="pk_usuario" attributes="//@entities.0/@variations.0/@features.0"/>
+      <features xsi:type="USchema:Reference" name="sigueA" refsTo="//@entities.0" isFeaturedBy="//@relationships.0/@variations.0" lowerBound="0" upperBound="-1"/>
+      <features xsi:type="USchema:Reference" name="publica" refsTo="//@entities.1" lowerBound="0" upperBound="-1"/>
+    </variations>
+  </entities>
+
+  <!-- 1: Publicacion -->
+  <entities name="Publicacion" root="true">
+    <variations variationId="1" count="18000">
+      <features xsi:type="USchema:Attribute" name="pubId" key="//@entities.1/@variations.0/@features.3">
+        <type xsi:type="USchema:PrimitiveType" name="String"/>
+      </features>
+      <features xsi:type="USchema:Attribute" name="contenido">
+        <type xsi:type="USchema:PrimitiveType" name="String"/>
+      </features>
+      <features xsi:type="USchema:Attribute" name="coordenadas" optional="true">
+        <type xsi:type="USchema:PTuple">
+          <elements xsi:type="USchema:PrimitiveType" name="Double"/>
+          <elements xsi:type="USchema:PrimitiveType" name="Double"/>
+        </type>
+      </features>
+      <features xsi:type="USchema:Key" name="pk_publicacion" attributes="//@entities.1/@variations.0/@features.0"/>
+    </variations>
+  </entities>
+
+  <!-- 0: RelationshipType SIGUE (arista con propiedades) -->
+  <relationships name="SIGUE">
+    <variations variationId="1" count="12000">
+      <features xsi:type="USchema:Attribute" name="desde">
+        <type xsi:type="USchema:PrimitiveType" name="Date"/>
+      </features>
+      <features xsi:type="USchema:Attribute" name="notificaciones">
+        <type xsi:type="USchema:PrimitiveType" name="Boolean"/>
+      </features>
+    </variations>
+  </relationships>
+
+</USchema:USchema>

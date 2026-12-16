@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<USchema:USchema xmi:version="2.0"
+    xmlns:xmi="http://www.omg.org/XMI"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:USchema="http://www.modelum.es/USchema"
+    name="Tienda">
+
+  <!-- 0: Cliente (root) -->
+  <entities name="Cliente" root="true">
+    <variations variationId="1" count="1500" firstTimestamp="1700000000" lastTimestamp="1730000000">
+      <features xsi:type="USchema:Attribute" name="id" key="//@entities.0/@variations.0/@features.3">
+        <type xsi:type="USchema:PrimitiveType" name="String"/>
+      </features>
+      <features xsi:type="USchema:Attribute" name="nombre">
+        <type xsi:type="USchema:PrimitiveType" name="String"/>
+      </features>
+      <features xsi:type="USchema:Attribute" name="email" optional="true">
+        <type xsi:type="USchema:PrimitiveType" name="String"/>
+      </features>
+      <features xsi:type="USchema:Key" name="pk_cliente" attributes="//@entities.0/@variations.0/@features.0"/>
+      <features xsi:type="USchema:Aggregate" name="direccion" aggregates="//@entities.3/@variations.0" lowerBound="0" upperBound="1" optional="true"/>
+    </variations>
+  </entities>
+
+  <!-- 1: Pedido (root, con 2 variaciones estructurales) -->
+  <entities name="Pedido" root="true">
+    <variations variationId="1" count="4200" firstTimestamp="1700000000" lastTimestamp="1730000000">
+      <features xsi:type="USchema:Attribute" name="id" key="//@entities.1/@variations.0/@features.4">
+        <type xsi:type="USchema:PrimitiveType" name="String"/>
+      </features>
+      <features xsi:type="USchema:Attribute" name="fecha">
+        <type xsi:type="USchema:PrimitiveType" name="Date"/>
+      </features>
+      <features xsi:type="USchema:Attribute" name="total">
+        <type xsi:type="USchema:PrimitiveType" name="Double"/>
+      </features>
+      <features xsi:type="USchema:Attribute" name="clienteId" references="//@entities.1/@variations.0/@features.5">
+        <type xsi:type="USchema:PrimitiveType" name="String"/>
+      </features>
+      <features xsi:type="USchema:Key" name="pk_pedido" attributes="//@entities.1/@variations.0/@features.0"/>
+      <features xsi:type="USchema:Reference" name="cliente" refsTo="//@entities.0" attributes="//@entities.1/@variations.0/@features.3" lowerBound="1" upperBound="1"/>
+      <features xsi:type="USchema:Reference" name="productos" refsTo="//@entities.2" lowerBound="1" upperBound="-1"/>
+      <features xsi:type="USchema:Aggregate" name="direccionEnvio" aggregates="//@entities.3/@variations.0" lowerBound="1" upperBound="1"/>
+    </variations>
+    <variations variationId="2" count="800" firstTimestamp="1720000000" lastTimestamp="1730000000">
+      <features xsi:type="USchema:Attribute" name="id" key="//@entities.1/@variations.1/@features.5">
+        <type xsi:type="USchema:PrimitiveType" name="String"/>
+      </features>
+      <features xsi:type="USchema:Attribute" name="fecha">
+        <type xsi:type="USchema:PrimitiveType" name="Date"/>
+      </features>
+      <features xsi:type="USchema:Attribute" name="total">
+        <type xsi:type="USchema:PrimitiveType" name="Double"/>
+      </features>
+      <features xsi:type="USchema:Attribute" name="cuponDescuento">
+        <type xsi:type="USchema:PrimitiveType" name="String"/>
+      </features>
+      <features xsi:type="USchema:Attribute" name="clienteId" references="//@entities.1/@variations.1/@features.6">
+        <type xsi:type="USchema:PrimitiveType" name="String"/>
+      </features>
+      <features xsi:type="USchema:Key" name="pk_pedido" attributes="//@entities.1/@variations.1/@features.0"/>
+      <features xsi:type="USchema:Reference" name="cliente" refsTo="//@entities.0" attributes="//@entities.1/@variations.1/@features.4" lowerBound="1" upperBound="1"/>
+      <features xsi:type="USchema:Reference" name="productos" refsTo="//@entities.2" lowerBound="1" upperBound="-1"/>
+    </variations>
+  </entities>
+
+  <!-- 2: Producto (root) -->
+  <entities name="Producto" root="true">
+    <variations variationId="1" count="350" firstTimestamp="1700000000" lastTimestamp="1730000000">
+      <features xsi:type="USchema:Attribute" name="sku" key="//@entities.2/@variations.0/@features.5">
+        <type xsi:type="USchema:PrimitiveType" name="String"/>
+      </features>
+      <features xsi:type="USchema:Attribute" name="nombre">
+        <type xsi:type="USchema:PrimitiveType" name="String"/>
+      </features>
+      <features xsi:type="USchema:Attribute" name="precio">
+        <type xsi:type="USchema:PrimitiveType" name="Double"/>
+      </features>
+      <features xsi:type="USchema:Attribute" name="etiquetas" optional="true">
+        <type xsi:type="USchema:PList">
+          <elementType xsi:type="USchema:PrimitiveType" name="String"/>
+        </type>
+      </features>
+      <features xsi:type="USchema:Attribute" name="especificaciones" optional="true">
+        <type xsi:type="USchema:PMap">
+          <keyType name="String"/>
+          <valueType xsi:type="USchema:PrimitiveType" name="String"/>
+        </type>
+      </features>
+      <features xsi:type="USchema:Key" name="pk_producto" attributes="//@entities.2/@variations.0/@features.0"/>
+    </variations>
+  </entities>
+
+  <!-- 3: Direccion (embebida, no root) -->
+  <entities name="Direccion" root="false">
+    <variations variationId="1" count="5700" firstTimestamp="1700000000" lastTimestamp="1730000000">
+      <features xsi:type="USchema:Attribute" name="calle">
+        <type xsi:type="USchema:PrimitiveType" name="String"/>
+      </features>
+      <features xsi:type="USchema:Attribute" name="ciudad">
+        <type xsi:type="USchema:PrimitiveType" name="String"/>
+      </features>
+      <features xsi:type="USchema:Attribute" name="codigoPostal">
+        <type xsi:type="USchema:PrimitiveType" name="String"/>
+      </features>
+    </variations>
+  </entities>
+
+  <!-- 4: ClienteVIP (hereda de Cliente) -->
+  <entities name="ClienteVIP" root="true" parents="//@entities.0">
+    <variations variationId="1" count="120" firstTimestamp="1710000000" lastTimestamp="1730000000">
+      <features xsi:type="USchema:Attribute" name="nivelFidelidad">
+        <type xsi:type="USchema:PrimitiveType" name="Int"/>
+      </features>
+    </variations>
+  </entities>
+
+</USchema:USchema>
